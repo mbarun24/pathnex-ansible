@@ -1,0 +1,28 @@
+
+---
+- hosts: servers
+  become: yes
+  gather_facts: true
+
+  tasks:
+
+    - name: Enable Nginx repository
+      ansible.builtin.command:
+        cmd: amazon-linux-extras enable nginx1
+
+    - name: Install Nginx
+      ansible.builtin.yum:
+        name: nginx
+        state: present
+
+    - name: Test Nginx configuration
+      ansible.builtin.command:
+        cmd: nginx -t
+      changed_when: false
+
+    - name: Start and enable Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+
